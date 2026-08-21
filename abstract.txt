@@ -1,0 +1,224 @@
+PROJECT CONTEXT — COLDTRUST
+
+Project Title:
+ColdTrust: A Permissioned Blockchain-Based Enterprise Cold Chain Traceability and Smart Contract Enforcement Platform
+
+Academic Domain:
+Smart Contract and Blockchain Application Development
+
+Project Objective:
+Develop an enterprise cold-chain logistics platform that uses a permissioned blockchain consortium to provide trusted shipment traceability, distributed auditability, custody tracking, and automatic temperature-compliance enforcement.
+
+CORE PROBLEM:
+Cold-chain shipments such as vaccines, pharmaceuticals, biological products, and other temperature-sensitive goods pass through multiple independent organizations. Shipment ownership, custody, environmental telemetry, and delivery information can become fragmented across organizational systems. This creates problems in transparency, dispute resolution, regulatory auditing, and timely detection of temperature violations.
+
+PROPOSED SOLUTION:
+ColdTrust establishes a permissioned Hyperledger Fabric consortium network in which multiple supply-chain organizations share a controlled distributed ledger. Shipment lifecycle events and temperature telemetry are recorded through smart-contract transactions. The smart contract automatically changes a shipment to COMPROMISED when its recorded temperature exceeds its configured maximum threshold.
+
+BLOCKCHAIN TECHNOLOGY:
+- Hyperledger Fabric 2.5.x
+- Permissioned consortium blockchain
+- Four organizations:
+  1. ManufacturerMSP
+  2. TransportMSP
+  3. RetailerMSP
+  4. RegulatorMSP
+- Channel: coldchain-channel
+- Raft ordering service
+- Fabric Certificate Authorities
+- Fabric peers
+- CouchDB state databases
+- Fabric Gateway
+- Go chaincode
+
+SMART CONTRACT:
+The shipment chaincode is implemented in Go.
+
+Primary data structures:
+- Shipment
+- TelemetryLog
+- HistoryQueryResult
+
+Primary smart-contract functions:
+- CreateShipment
+- AcceptShipment
+- RecordTelemetry
+- ReceiveShipment
+- GetShipment
+- GetShipmentHistory
+- GetAllShipments
+
+SHIPMENT LIFECYCLE:
+CREATED
+   ↓
+IN_TRANSIT
+   ↓
+DELIVERED
+
+Temperature violation can cause:
+IN_TRANSIT
+   ↓
+COMPROMISED
+
+TEMPERATURE BUSINESS RULE:
+Each shipment contains a configured maximum temperature.
+
+Example:
+minTemp = 2.0°C
+maxTemp = 4.0°C
+
+If telemetry records:
+temperature > maxTemp
+
+the smart contract automatically changes the shipment status to:
+
+COMPROMISED
+
+This event is recorded as part of the blockchain transaction history.
+
+EXAMPLE VERIFIED WORKFLOW:
+1. Manufacturer creates shipment.
+2. Shipment is recorded on the Fabric ledger with status CREATED.
+3. Transport organization accepts custody.
+4. Ownership/custody changes to TransportMSP.
+5. IoT telemetry is submitted.
+6. Temperature reading exceeds the configured threshold.
+7. Smart contract automatically changes status to COMPROMISED.
+8. The final shipment state and telemetry history can be queried.
+9. The ledger provides an auditable transaction history.
+
+EXAMPLE:
+Shipment:
+SHIP-1001
+
+Product:
+COVID-19 Vaccine Vials
+
+Manufacturer:
+BioTechLabs
+
+Carrier:
+SwiftLogistics
+
+Recipient:
+MetroHospital
+
+Temperature range:
+2°C – 4°C
+
+Telemetry event:
+5.2°C
+
+Result:
+COMPROMISED
+
+The telemetry record also contains humidity, location, timestamp, and the organization that recorded it.
+
+NETWORK ARCHITECTURE:
+Client / React Frontend
+        ↓
+Express REST API
+        ↓
+Fabric Gateway
+        ↓
+Hyperledger Fabric Consortium
+        ↓
+Peers / Ordering Service / CouchDB
+        ↓
+Go Smart Contract
+        ↓
+Distributed Ledger
+
+BACKEND:
+- Node.js
+- TypeScript
+- Express.js
+- @hyperledger/fabric-gateway
+- @grpc/grpc-js
+- Zod validation
+- Winston structured logging
+- Helmet
+- Express rate limiting
+- Swagger/OpenAPI
+- Layered architecture
+
+Backend logical architecture:
+
+Routes
+   ↓
+Controllers
+   ↓
+Services
+   ↓
+Repositories
+   ↓
+Fabric Gateway
+   ↓
+Hyperledger Fabric
+
+REST API includes:
+POST /api/shipments
+GET /api/shipments
+GET /api/shipments/:id
+GET /api/shipments/:id/history
+PUT /api/shipments/:id/accept
+POST /api/shipments/:id/telemetry
+PUT /api/shipments/:id/receive
+GET /health
+GET /health/blockchain
+GET /health/database
+GET /api-docs
+
+FRONTEND:
+- React
+- Vite
+- Enterprise operations dashboard
+- Shipment monitoring
+- KPI metrics
+- Shipment table
+- Temperature telemetry visualization
+- Route/custody visualization
+- Audit history
+- Role-specific actions
+- Responsive desktop/tablet/mobile interface
+
+FRONTEND ROLES:
+- ManufacturerMSP
+- TransportMSP
+- RetailerMSP
+- RegulatorMSP
+
+VERIFICATION:
+The project has been tested at multiple layers:
+1. Smart-contract unit testing
+2. Blockchain transaction testing
+3. Shipment lifecycle testing
+4. Temperature breach testing
+5. REST API integration testing
+6. Health endpoint testing
+7. Frontend production build verification
+
+IMPORTANT REPORTING RULE:
+Do NOT describe ColdTrust as a public blockchain.
+Do NOT describe it as Ethereum.
+Do NOT introduce cryptocurrency, tokenomics, NFTs, wallets, MetaMask, or gas economics.
+ColdTrust is a permissioned enterprise Hyperledger Fabric consortium network.
+
+Do NOT claim that temperature data comes directly from physical IoT hardware unless explicitly demonstrated. Describe it as IoT telemetry / sensor data submitted through the application or telemetry interface.
+
+Do NOT invent performance benchmarks, transaction throughput, latency numbers, security certifications, or real-world deployment results unless explicitly provided.
+
+The primary academic focus should be:
+- Permissioned blockchain architecture
+- Hyperledger Fabric
+- Consortium governance
+- Smart contracts / chaincode
+- Distributed ledger
+- Shipment lifecycle management
+- IoT telemetry
+- Automated temperature compliance
+- Chain of custody
+- Auditability
+- Access control
+- Blockchain transaction verification
+- Enterprise application integration

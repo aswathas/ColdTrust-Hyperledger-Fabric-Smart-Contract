@@ -1,0 +1,40 @@
+# Crypto configuration for ColdTrust Hyperledger Fabric Consortium
+OrdererOrgs:
+  - Name: Orderer
+    Domain: coldtrust.com
+    EnableNodeOUs: true
+    Specs:
+      - Hostname: orderer
+
+PeerOrgs:
+  - Name: Manufacturer
+    Domain: manufacturer.coldtrust.com
+    EnableNodeOUs: true
+    Template:
+      Count: 1
+    Users:
+      Count: 1
+
+  - Name: Transport
+    Domain: transport.coldtrust.com
+    EnableNodeOUs: true
+    Template:
+      Count: 1
+    Users:
+      Count: 1
+
+  - Name: Retailer
+    Domain: retailer.coldtrust.com
+    EnableNodeOUs: true
+    Template:
+      Count: 1
+    Users:
+      Count: 1
+
+  - Name: Regulator
+    Domain: regulator.coldtrust.com
+    EnableNodeOUs: true
+    Template:
+      Count: 1
+    Users:
+      Count: 1

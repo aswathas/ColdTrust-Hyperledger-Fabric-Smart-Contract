@@ -1,0 +1,33 @@
+{
+  "name": "coldtrust-network-manufacturer",
+  "version": "1.0.0",
+  "client": {
+    "organization": "ManufacturerMSP",
+    "connection": {
+      "timeout": {
+        "peer": {
+          "endorser": "300"
+        }
+      }
+    }
+  },
+  "organizations": {
+    "ManufacturerMSP": {
+      "mspid": "ManufacturerMSP",
+      "peers": ["peer0.manufacturer.coldtrust.com"],
+      "certificateAuthorities": ["ca.manufacturer.coldtrust.com"]
+    }
+  },
+  "peers": {
+    "peer0.manufacturer.coldtrust.com": {
+      "url": "grpcs://localhost:7051",
+      "tlsCACerts": {
+        "path": "network/crypto-config/peerOrganizations/manufacturer.coldtrust.com/tlsca/tlsca.manufacturer.coldtrust.com-cert.pem"
+      },
+      "grpcOptions": {
+        "ssl-target-name-override": "peer0.manufacturer.coldtrust.com",
+        "hostnameOverride": "peer0.manufacturer.coldtrust.com"
+      }
+    }
+  }
+}

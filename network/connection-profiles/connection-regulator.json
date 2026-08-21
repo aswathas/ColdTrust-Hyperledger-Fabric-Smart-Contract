@@ -1,0 +1,33 @@
+{
+  "name": "coldtrust-network-regulator",
+  "version": "1.0.0",
+  "client": {
+    "organization": "RegulatorMSP",
+    "connection": {
+      "timeout": {
+        "peer": {
+          "endorser": "300"
+        }
+      }
+    }
+  },
+  "organizations": {
+    "RegulatorMSP": {
+      "mspid": "RegulatorMSP",
+      "peers": ["peer0.regulator.coldtrust.com"],
+      "certificateAuthorities": ["ca.regulator.coldtrust.com"]
+    }
+  },
+  "peers": {
+    "peer0.regulator.coldtrust.com": {
+      "url": "grpcs://localhost:10051",
+      "tlsCACerts": {
+        "path": "network/crypto-config/peerOrganizations/regulator.coldtrust.com/tlsca/tlsca.regulator.coldtrust.com-cert.pem"
+      },
+      "grpcOptions": {
+        "ssl-target-name-override": "peer0.regulator.coldtrust.com",
+        "hostnameOverride": "peer0.regulator.coldtrust.com"
+      }
+    }
+  }
+}

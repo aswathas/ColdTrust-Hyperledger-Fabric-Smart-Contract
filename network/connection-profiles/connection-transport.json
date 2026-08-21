@@ -1,0 +1,33 @@
+{
+  "name": "coldtrust-network-transport",
+  "version": "1.0.0",
+  "client": {
+    "organization": "TransportMSP",
+    "connection": {
+      "timeout": {
+        "peer": {
+          "endorser": "300"
+        }
+      }
+    }
+  },
+  "organizations": {
+    "TransportMSP": {
+      "mspid": "TransportMSP",
+      "peers": ["peer0.transport.coldtrust.com"],
+      "certificateAuthorities": ["ca.transport.coldtrust.com"]
+    }
+  },
+  "peers": {
+    "peer0.transport.coldtrust.com": {
+      "url": "grpcs://localhost:8051",
+      "tlsCACerts": {
+        "path": "network/crypto-config/peerOrganizations/transport.coldtrust.com/tlsca/tlsca.transport.coldtrust.com-cert.pem"
+      },
+      "grpcOptions": {
+        "ssl-target-name-override": "peer0.transport.coldtrust.com",
+        "hostnameOverride": "peer0.transport.coldtrust.com"
+      }
+    }
+  }
+}
