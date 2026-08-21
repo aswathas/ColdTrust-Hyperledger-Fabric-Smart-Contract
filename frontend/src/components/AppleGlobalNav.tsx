@@ -2,8 +2,8 @@ import React from 'react';
 import { ShieldCheck, Github, BookOpen, GraduationCap, Cpu, Layers } from 'lucide-react';
 
 interface AppleGlobalNavProps {
-  currentTab: 'showcase' | 'console';
-  onSelectTab: (tab: 'showcase' | 'console') => void;
+  currentTab: 'showcase' | 'console' | 'docs';
+  onSelectTab: (tab: 'showcase' | 'console' | 'docs') => void;
 }
 
 export const AppleGlobalNav: React.FC<AppleGlobalNavProps> = ({ currentTab, onSelectTab }) => {
@@ -35,19 +35,18 @@ export const AppleGlobalNav: React.FC<AppleGlobalNavProps> = ({ currentTab, onSe
           >
             Operations Console
           </button>
+          <button 
+            onClick={() => onSelectTab('docs')}
+            className={`hover:text-white transition-colors ${currentTab === 'docs' ? 'text-white font-medium' : ''}`}
+          >
+            Documentation
+          </button>
           <a 
             href="#smart-contract-bento" 
             onClick={() => currentTab !== 'showcase' && onSelectTab('showcase')}
             className="hover:text-white transition-colors"
           >
             Smart Contracts
-          </a>
-          <a 
-            href="#consortium" 
-            onClick={() => currentTab !== 'showcase' && onSelectTab('showcase')}
-            className="hover:text-white transition-colors"
-          >
-            Consortium
           </a>
           <a 
             href="http://localhost:4000/api-docs" 

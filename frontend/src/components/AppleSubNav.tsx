@@ -1,14 +1,13 @@
 import React from 'react';
 import { MSPRole } from '../types';
-import { ShieldCheck, UserCheck, Play, ArrowUpRight, Sparkles } from 'lucide-react';
+import { ShieldCheck, UserCheck, ArrowUpRight, BookOpen } from 'lucide-react';
 
 interface AppleSubNavProps {
-  currentTab: 'showcase' | 'console';
-  onSelectTab: (tab: 'showcase' | 'console') => void;
+  currentTab: 'showcase' | 'console' | 'docs';
+  onSelectTab: (tab: 'showcase' | 'console' | 'docs') => void;
   activeMsp: MSPRole;
   onSelectMsp: (msp: MSPRole) => void;
   onOpenCreateModal?: () => void;
-  onRunQuickDemo?: () => void;
 }
 
 export const AppleSubNav: React.FC<AppleSubNavProps> = ({
@@ -16,8 +15,7 @@ export const AppleSubNav: React.FC<AppleSubNavProps> = ({
   onSelectTab,
   activeMsp,
   onSelectMsp,
-  onOpenCreateModal,
-  onRunQuickDemo
+  onOpenCreateModal
 }) => {
   const roles: { role: MSPRole; label: string; desc: string }[] = [
     { role: 'ManufacturerMSP', label: 'Manufacturer', desc: 'Mint batch' },
@@ -48,7 +46,7 @@ export const AppleSubNav: React.FC<AppleSubNavProps> = ({
                   : 'text-neutral-400 hover:text-white'
               }`}
             >
-              Keynote & Showcase
+              Keynote Showcase
             </button>
             <button
               onClick={() => onSelectTab('console')}
@@ -59,6 +57,16 @@ export const AppleSubNav: React.FC<AppleSubNavProps> = ({
               }`}
             >
               Operations Console
+            </button>
+            <button
+              onClick={() => onSelectTab('docs')}
+              className={`px-3.5 py-1 rounded-full transition-all duration-200 ${
+                currentTab === 'docs'
+                  ? 'bg-cyan-600 text-white font-medium shadow-sm'
+                  : 'text-neutral-400 hover:text-white'
+              }`}
+            >
+              Documentation
             </button>
           </div>
         </div>
@@ -92,20 +100,20 @@ export const AppleSubNav: React.FC<AppleSubNavProps> = ({
           </div>
 
           {/* Primary CTA */}
-          {currentTab === 'showcase' ? (
+          {currentTab === 'console' ? (
+            <button
+              onClick={onOpenCreateModal}
+              className="apple-btn-primary px-4 py-1.5 text-[12px] flex items-center space-x-1 font-medium shadow-sm"
+            >
+              <span>+ New Batch</span>
+            </button>
+          ) : (
             <button
               onClick={() => onSelectTab('console')}
               className="apple-btn-primary px-4 py-1.5 text-[12px] flex items-center space-x-1 font-medium shadow-sm"
             >
               <span>Open Console</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
-            </button>
-          ) : (
-            <button
-              onClick={onOpenCreateModal}
-              className="apple-btn-primary px-4 py-1.5 text-[12px] flex items-center space-x-1 font-medium shadow-sm"
-            >
-              <span>+ New Batch</span>
             </button>
           )}
 

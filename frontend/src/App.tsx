@@ -6,6 +6,7 @@ import { AppleSubNav } from './components/AppleSubNav';
 import { AppleHeroVideo } from './components/AppleHeroVideo';
 import { AppleBentoGrid } from './components/AppleBentoGrid';
 import { AppleArchitectureSection } from './components/AppleArchitectureSection';
+import { AppleDocsSection } from './components/AppleDocsSection';
 import { AppleFooter } from './components/AppleFooter';
 import { KpiCards } from './components/KpiCards';
 import { ScenarioDemonstrator } from './components/ScenarioDemonstrator';
@@ -15,10 +16,10 @@ import { CreateShipmentModal } from './components/CreateShipmentModal';
 import { AcceptShipmentModal } from './components/AcceptShipmentModal';
 import { TelemetryModal } from './components/TelemetryModal';
 import { ReceiveShipmentModal } from './components/ReceiveShipmentModal';
-import { RefreshCw, ShieldAlert, Sparkles, ArrowRight, Play } from 'lucide-react';
+import { RefreshCw, ShieldAlert, Sparkles, ArrowRight } from 'lucide-react';
 
 export const App: React.FC = () => {
-  const [currentTab, setCurrentTab] = useState<'showcase' | 'console'>('showcase');
+  const [currentTab, setCurrentTab] = useState<'showcase' | 'console' | 'docs'>('showcase');
   const [activeMsp, setActiveMspState] = useState<MSPRole>('ManufacturerMSP');
   const [shipments, setShipments] = useState<Shipment[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
@@ -54,10 +55,6 @@ export const App: React.FC = () => {
     fetchShipments();
   }, []);
 
-  const handleRunQuickBreachDemo = async () => {
-    setCurrentTab('console');
-  };
-
   return (
     <div className="min-h-screen bg-black text-[#f5f5f7] flex flex-col font-sans selection:bg-[#0071e3] selection:text-white">
       
@@ -85,9 +82,7 @@ export const App: React.FC = () => {
             {/* Cinematic Hero Video Animation Section */}
             <AppleHeroVideo
               onOpenConsole={() => setCurrentTab('console')}
-              onRunBreachScenario={() => {
-                setCurrentTab('console');
-              }}
+              onRunBreachScenario={() => setCurrentTab('console')}
             />
 
             {/* Apple Bento Grid Showcase */}
@@ -125,6 +120,9 @@ export const App: React.FC = () => {
 
             {/* 4-MSP Consortium Architecture */}
             <AppleArchitectureSection />
+
+            {/* In-app Documentation Section */}
+            <AppleDocsSection />
           </div>
         )}
 
@@ -183,6 +181,13 @@ export const App: React.FC = () => {
               onRecordTelemetry={(shipment) => setTelemetryShipment(shipment)}
               onReceiveShipment={(shipment) => setReceivingShipment(shipment)}
             />
+          </div>
+        )}
+
+        {/* VIEW 3: Dedicated Documentation View */}
+        {currentTab === 'docs' && (
+          <div className="animate-fadeIn">
+            <AppleDocsSection />
           </div>
         )}
 
